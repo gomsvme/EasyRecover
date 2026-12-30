@@ -32,33 +32,30 @@ It provides a guided recovery workflow with OTP verification, password reset, ac
 | Testing | Vitest |
 
 ## Project Structure
-
-```text
 EasyRecover/
-â”‚
-â”œâ”€â”€ server/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â””â”€â”€ index.ts
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ tsconfig.json
-â”‚
-â”œâ”€â”€ web/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ App.tsx
-â”‚   â”‚   â”œâ”€â”€ main.tsx
-â”‚   â”‚   â””â”€â”€ style.css
-â”‚   â””â”€â”€ package.json
-â”‚
-â”œâ”€â”€ sdk/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â””â”€â”€ index.ts
-â”‚   â”œâ”€â”€ tests/
-â”‚   â”‚   â””â”€â”€ client.test.ts
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ tsconfig.json
-â”‚
-â””â”€â”€ README.md
-```
+|
+|-- server/
+|   |-- src/
+|   |   |-- index.ts
+|   |-- package.json
+|   |-- tsconfig.json
+|
+|-- web/
+|   |-- src/
+|   |   |-- App.tsx
+|   |   |-- main.tsx
+|   |   |-- style.css
+|   |-- package.json
+|
+|-- sdk/
+|   |-- src/
+|   |   |-- index.ts
+|   |-- tests/
+|   |   |-- client.test.ts
+|   |-- package.json
+|   |-- tsconfig.json
+|
+|-- README.md
 
 ## Requirements
 
