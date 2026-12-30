@@ -1,4 +1,4 @@
-﻿# EasyRecover â€“ Senior-Friendly Account Recovery Platform
+﻿# EasyRecover - Senior-Friendly Account Recovery Platform
 
 EasyRecover is a full-stack account recovery application designed to make password recovery easier for users who struggle with traditional account recovery processes.
 
