@@ -72,7 +72,7 @@ EasyRecover/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/EasyRecover.git
+git clone https://github.com/gomsvme/EasyRecover.git
 cd EasyRecover
 ```
 
