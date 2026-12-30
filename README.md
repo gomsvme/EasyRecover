@@ -1,8 +1,8 @@
-﻿# EasyRecover - Senior-Friendly Account Recovery Platform
+﻿# EasyRecover – Senior-Friendly Account Recovery Platform
 
 EasyRecover is a full-stack account recovery application designed to make password recovery easier for users who struggle with traditional account recovery processes.
 
-It provides a guided recovery workflow with OTP verification, password reset, account lockout handling, and support requests.
+It provides a guided recovery workflow with OTP verification, password reset, account lockout handling, account status checks, and support requests.
 
 **EasyRecover is an educational portfolio prototype.** OTP delivery is simulated for demonstration purposes and is not connected to a real email or SMS provider.
 
@@ -15,9 +15,10 @@ It provides a guided recovery workflow with OTP verification, password reset, ac
 - **Password reset:** Set a new password with validation.
 - **Account status:** Check whether an account is active or locked.
 - **Support requests:** Submit support tickets.
+- **Recovery confirmation:** Handle YES/NO recovery confirmation responses.
 - **Bilingual interface:** English and Tamil language options.
 - **Developer SDK:** Reusable TypeScript client for interacting with the recovery API.
-- **Automated testing:** Vitest tests for SDK functionality and error handling.
+- **Automated testing:** Backend API tests and SDK tests using Vitest and Supertest.
 
 ## Technology Stack
 
@@ -26,11 +27,11 @@ It provides a guided recovery workflow with OTP verification, password reset, ac
 | Frontend | React, TypeScript, Vite |
 | Backend | Node.js, Express, TypeScript |
 | Database | SQLite, better-sqlite3 |
-| Password hashing | bcrypt |
+| Password hashing | bcryptjs |
 | Validation | Zod |
 | SDK | TypeScript, Fetch API |
-| Testing | Vitest |
-
+| Backend API testing | Vitest, Supertest |
+| SDK testing | Vitest |
 
 ## Project Structure
 
@@ -39,8 +40,15 @@ EasyRecover/
 |
 |-- server/
 |   |-- src/
+|   |   |-- app.ts
 |   |   |-- index.ts
+|   |
+|   |-- tests/
+|   |   |-- api.test.ts
+|   |
+|   |-- .env.example
 |   |-- package.json
+|   |-- package-lock.json
 |   |-- tsconfig.json
 |
 |-- web/
@@ -52,7 +60,6 @@ EasyRecover/
 |
 |-- sdk/
 |   |-- src/
-|   |   |-- index.ts
 |   |-- tests/
 |   |   |-- client.test.ts
 |   |-- package.json
@@ -60,7 +67,6 @@ EasyRecover/
 |
 |-- README.md
 ```
-
 
 ## Requirements
 
@@ -85,7 +91,7 @@ cd server
 npm install
 ```
 
-Create your environment file:
+Create the environment file:
 
 ```powershell
 Copy-Item .env.example .env
@@ -101,9 +107,11 @@ Backend URL:
 
 `http://localhost:3000`
 
+The SQLite database is initialized by the backend.
+
 ### 2. Start the Frontend
 
-Open a separate terminal:
+Open a separate terminal from the project root:
 
 ```bash
 cd web
@@ -117,7 +125,7 @@ Frontend URL:
 
 ### 3. Build the TypeScript SDK
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd sdk
@@ -132,7 +140,9 @@ The compiled SDK files are generated in the `dist` directory.
 Demo account:
 
 - Email: `alice@example.com`
-- Password: Use the current demo password configured in your local application.
+- Initial password: `DemoPass123`
+
+The password can be changed through the recovery workflow.
 
 Demo workflow:
 
@@ -155,23 +165,39 @@ Password requirements:
 
 OTP expiration: 5 minutes.
 
+**Note:** The demo OTP is returned by the API for demonstration purposes. It is not sent through email or SMS.
+
 ## API Endpoints
+
+Base URL: `http://localhost:3000/api`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/health` | Check API availability |
-| POST | `/api/auth/login` | Authenticate a user |
-| POST | `/api/recovery/request` | Request recovery OTP |
-| POST | `/api/recovery/verify` | Verify recovery OTP |
-| POST | `/api/recovery/reset` | Reset account password |
-| GET | `/api/recovery/status/:email` | Check account recovery status |
-| POST | `/api/support` | Submit a support request |
+| GET | `/health` | Check API availability |
+| POST | `/auth/login` | Authenticate a user |
+| POST | `/recovery/request` | Request recovery OTP |
+| POST | `/recovery/verify` | Verify recovery OTP |
+| POST | `/recovery/reset` | Reset account password |
+| GET | `/recovery/status/:email` | Check account recovery status |
+| POST | `/support` | Submit a support request |
+| POST | `/recovery/confirm` | Submit recovery confirmation |
 
 ## TypeScript SDK
 
-EasyRecover includes a reusable TypeScript API client.
+EasyRecover includes a reusable TypeScript API client built with the Fetch API.
 
-Example:
+The SDK supports:
+
+- Configurable API base URL
+- Recovery request method
+- OTP verification method
+- Password reset method
+- Account status retrieval
+- HTTP error handling
+- Network failure handling
+- Invalid JSON response handling
+
+Example usage:
 
 ```typescript
 import { EasyRecoverClient } from "./sdk/src";
@@ -215,21 +241,36 @@ console.log(status);
 
 The OTP above is illustrative. Use the actual demo OTP returned by the local recovery request.
 
-The SDK includes:
-- Configurable API base URL
-- Recovery request method
-- OTP verification method
-- Password reset method
-- Account status retrieval
-- HTTP error handling
-- Network failure handling
-- Invalid JSON response handling
+## Automated Testing
 
-## Testing
+### Backend API Tests
+
+The backend uses Vitest and Supertest to test API endpoints and recovery workflows.
+
+Run backend tests:
+
+```bash
+cd server
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+Build the backend:
+
+```bash
+npm run build
+```
+
+### SDK Tests
 
 The SDK uses Vitest for automated testing.
 
-Run tests:
+Run SDK tests:
 
 ```bash
 cd sdk
@@ -248,17 +289,23 @@ Build the SDK:
 npm run build
 ```
 
-Current SDK test coverage includes:
+### Verified Test Results
 
-1. Successful recovery requests
-2. Successful OTP verification
-3. API error handling
-4. Recovery status retrieval
-5. Successful password reset
-6. Network connection failures
-7. Invalid JSON responses
+| Component | Automated Tests | Result |
+|---|---:|---|
+| Backend API | 9 | Passed |
+| TypeScript SDK | 7 | Passed |
+| **Total** | **16** | **All passed** |
 
-**Current result: 7 automated tests passing.**
+Frontend production build: Passed.
+
+Dependency security audits:
+
+- Backend: 0 vulnerabilities
+- SDK: 0 vulnerabilities
+- Frontend: 0 vulnerabilities
+
+These results reflect the project dependencies and test runs at the time of verification.
 
 ## Security and Production Considerations
 
@@ -280,6 +327,7 @@ The objective of EasyRecover is to demonstrate practical full-stack development,
 The project also explores how accessible interfaces and clear recovery instructions can reduce friction for users who need help regaining access to their accounts.
 
 ---
+
 ## Project Summary
 
 **Project:** EasyRecover  
