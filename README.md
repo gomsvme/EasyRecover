@@ -280,7 +280,10 @@ The objective of EasyRecover is to demonstrate practical full-stack development,
 The project also explores how accessible interfaces and clear recovery instructions can reduce friction for users who need help regaining access to their accounts.
 
 ---
+## Project Summary
 
-**Project:** EasyRecover
-**Type:** Full-Stack Development Portfolio Project
+**Project:** EasyRecover  
+**Type:** Full-Stack Development Portfolio Project  
 **Focus:** TypeScript, REST APIs, SDK Development, Account Recovery, Automated Testing
+
+**GitHub Repository:** https://github.com/gomsvme/EasyRecover
