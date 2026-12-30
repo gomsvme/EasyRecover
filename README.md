@@ -31,7 +31,10 @@ It provides a guided recovery workflow with OTP verification, password reset, ac
 | SDK | TypeScript, Fetch API |
 | Testing | Vitest |
 
+
 ## Project Structure
+
+```text
 EasyRecover/
 |
 |-- server/
@@ -56,6 +59,8 @@ EasyRecover/
 |   |-- tsconfig.json
 |
 |-- README.md
+```
+
 
 ## Requirements
 
