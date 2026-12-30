@@ -18,3 +18,4 @@ Thumbs.db
 *.tsbuildinfo
 
 server/src/index.backup.ts
+server/src/index.before-tests.ts
